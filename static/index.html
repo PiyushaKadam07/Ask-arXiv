@@ -256,8 +256,17 @@
 
   // ---- ask about one paper ----
   // (p. 4) and (pp. 6-7) become links that open the PDF at that page
-  const linkPages = (id) => (html) => html.replace(/\((pp?\.\s*(\d+)[^)]*)\)/g, (m, inside, first) =>
-    `(<a class="cite" href="https://arxiv.org/pdf/${encodeURIComponent(id)}#page=${first}" target="_blank" rel="noopener">${inside}</a>)`);
+  // Each page in a group gets its own link: "(p. 4, p. 5)" and "(pp. 1, 4)" link to pages 4, 5 and 1, 4;
+  // other parts like "Table 1" stay as text.
+  const linkPages = (id) => {
+    const pdf = `https://arxiv.org/pdf/${encodeURIComponent(id)}`;
+    const PART = /^((?:pp?\.\s*)?)(\d+)(\s*[–-]\s*\d+)?$/;
+    return (html) => html.replace(/\((pp?\.\s*\d[^)]*)\)/g, (m, inside) =>
+      "(" + inside.split(/,\s*/).map((part) => {
+        const page = part.match(PART);
+        return page ? `<a class="cite" href="${pdf}#page=${page[2]}" target="_blank" rel="noopener">${part}</a>` : part;
+      }).join(", ") + ")");
+  };
 
   function showPaper(data) {
     const name = data.title ? escape(data.title) : `arXiv:${escape(data.id)}`;
