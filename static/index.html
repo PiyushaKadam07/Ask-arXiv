@@ -156,7 +156,8 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data = await response.json();
+      // A crash can send back plain text, not JSON, so don't assume the reply parses
+      const data = await response.json().catch(() => ({ detail: "Something went wrong on the server. Please try again in a minute." }));
       if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Please check the ID and keep the question between 3 and 300 characters.");
       return data;
     } finally {

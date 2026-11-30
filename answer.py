@@ -39,7 +39,9 @@ def build_prompt(question: str, papers: list[dict]) -> str:
 def gemini(client: genai.Client | None = None, models: list[str] = MODELS, tries: int = 2,
            instructions: str = INSTRUCTIONS) -> Generate:
     """Calls Gemini, retrying busy models with a short wait and then falling back to the next one."""
-    client = client or genai.Client()  # reads GEMINI_API_KEY
+    if client is None:
+        # .strip(): a key pasted with a stray space or line break makes Google reject every request
+        client = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip())
     config = types.GenerateContentConfig(system_instruction=instructions, temperature=0.2)
 
     def generate(prompt: str) -> tuple[str, str]:

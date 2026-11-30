@@ -13,6 +13,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from google.genai import errors as genai_errors
+
 from answer import NO_ANSWER, answer, gemini
 from paper import INSTRUCTIONS as PAPER_INSTRUCTIONS
 from paper import PaperError, ask_paper, fetch_pages
@@ -85,6 +87,9 @@ def create_app(searcher=None, generate=None, paper_generate=None, fetch=fetch_pa
             result = answer(body.question, app.state.searcher, app.state.generate)
         except RuntimeError as err:  # every Gemini model was busy
             raise HTTPException(503, str(err))
+        except genai_errors.APIError as err:  # e.g. a bad API key; the details go to the server log
+            print(f"Gemini error: {err}", flush=True)
+            raise HTTPException(502, "The answer service isn't working right now. Please try again later.")
         result["refused"] = result["answer"].startswith(NO_ANSWER.rstrip("."))
         return result
 
@@ -97,6 +102,9 @@ def create_app(searcher=None, generate=None, paper_generate=None, fetch=fetch_pa
             raise HTTPException(400, str(err))
         except RuntimeError as err:
             raise HTTPException(503, str(err))
+        except genai_errors.APIError as err:
+            print(f"Gemini error: {err}", flush=True)
+            raise HTTPException(502, "The answer service isn't working right now. Please try again later.")
         # The title comes from our 20,000-paper sample when the paper is in it; otherwise the page shows the ID
         result["title"] = app.state.titles.get(re.sub(r"v\d+$", "", result["id"]))
         return result

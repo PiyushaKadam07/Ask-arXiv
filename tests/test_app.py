@@ -89,3 +89,15 @@ def test_paper_errors_are_shown_to_the_visitor():
         missing = c.post("/paper", json={"paper": "9999.99999", "question": "summary?"})
         assert missing.status_code == 400 and "no paper" in missing.json()["detail"]
 
+
+
+def test_gemini_failure_gives_a_clear_502():
+    from google.genai import errors
+
+    def broken(prompt):
+        raise errors.APIError(400, {"error": {"code": 400, "message": "Bad Request", "status": "X"}})
+
+    with client(broken) as c:
+        response = c.post("/ask", json={"question": "robot arms"})
+        assert response.status_code == 502
+        assert "isn't working" in response.json()["detail"]
