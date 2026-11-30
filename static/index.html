@@ -59,7 +59,9 @@
     .answer h2 { margin: 0 0 12px; font-size: 1.05rem; }
     .answer h2 a { color: var(--text); }
     .answer p { margin: 0; }
-    .answer p + p { margin-top: 12px; }
+    .answer p + p, .answer p + ul, .answer ul + p, .answer ul + ul { margin-top: 12px; }
+    .answer ul { margin: 0; padding-left: 1.3em; }
+    .answer li + li { margin-top: 6px; }
     .cite { color: var(--accent); text-decoration: none; font-weight: 600; }
     .cite:hover { text-decoration: underline; }
     .meta { color: var(--muted); font-size: 0.85rem; margin-top: 12px; }
@@ -133,7 +135,27 @@
   const result = $("result");
 
   const escape = (text) => String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const paragraphs = (text, linker) => text.split(/\n\s*\n/).map((p) => `<p>${linker(escape(p))}</p>`).join("");
+  // Gemini writes a little Markdown: **bold**, *italics* and "* " or "- " bullet lines.
+  // Text is escaped first, so only these few patterns ever become HTML.
+  const inline = (html) => html
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[\s(])\*(?!\s)([^*\n]+?)\*(?=[\s.,;:)]|$)/g, "$1<em>$2</em>");
+  const BULLET = /^\s*[*-]\s+/;
+
+  function paragraphs(text, linker) {
+    const render = (line) => linker(inline(escape(line)));
+    return text.trim().split(/\n\s*\n/).map((block) => {
+      let html = "", lines = [], items = [];
+      const flushLines = () => { if (lines.length) html += `<p>${lines.map(render).join("<br>")}</p>`; lines = []; };
+      const flushItems = () => { if (items.length) html += `<ul>${items.map((i) => `<li>${render(i)}</li>`).join("")}</ul>`; items = []; };
+      for (const line of block.split("\n")) {
+        if (BULLET.test(line)) { flushLines(); items.push(line.replace(BULLET, "")); }
+        else if (line.trim()) { flushItems(); lines.push(line.trim()); }
+      }
+      flushLines(); flushItems();
+      return html;
+    }).join("");
+  }
 
   // ---- tabs ----
   function showTab(name) {
