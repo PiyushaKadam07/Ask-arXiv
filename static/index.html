@@ -59,8 +59,10 @@
     .answer h2 { margin: 0 0 12px; font-size: 1.05rem; }
     .answer h2 a { color: var(--text); }
     .answer p { margin: 0; }
-    .answer p + p, .answer p + ul, .answer ul + p, .answer ul + ul { margin-top: 12px; }
-    .answer ul { margin: 0; padding-left: 1.3em; }
+    .answer p + p, .answer p + ul, .answer ul + p, .answer ul + ul, .answer p + ol, .answer ol + p { margin-top: 12px; }
+    .answer ul, .answer ol { margin: 0; padding-left: 1.3em; }
+    .answer ol { list-style: decimal; }
+    .answer code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
     .answer li + li { margin-top: 6px; }
     .cite { color: var(--accent); text-decoration: none; font-weight: 600; }
     .cite:hover { text-decoration: underline; }
@@ -135,22 +137,39 @@
   const result = $("result");
 
   const escape = (text) => String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  // Gemini writes a little Markdown: **bold**, *italics* and "* " or "- " bullet lines.
-  // Text is escaped first, so only these few patterns ever become HTML.
+  // Gemini writes a little Markdown and LaTeX: **bold**, *italics*, `code`, $n=11$,
+  // and "* ", "- " or "1. " list lines. Text is escaped first, so only these patterns become HTML.
+  const SYMBOLS = { times: "×", approx: "≈", pm: "±", sim: "~", leq: "≤", geq: "≥", le: "≤", ge: "≥", cdot: "·", alpha: "α", beta: "β", gamma: "γ", lambda: "λ", mu: "μ", sigma: "σ", epsilon: "ε" };
+  const math = (tex) => tex
+    .replace(/\\([%&#$_{}])/g, "$1")  // \% becomes %
+    .replace(/\\([a-zA-Z]+)/g, (m, name) => SYMBOLS[name] ?? name)
+    .replace(/\^\{([^}]*)\}|\^(\S)/g, (m, a, b) => `<sup>${a ?? b}</sup>`)
+    .replace(/_\{([^}]*)\}|_(\S)/g, (m, a, b) => `<sub>${a ?? b}</sub>`);
   const inline = (html) => html
+    .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+    .replace(/\$(?!\s)([^$\n]{1,40}?)(?<!\s)\$/g, (m, tex) => math(tex))
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[\s(])\*(?!\s)([^*\n]+?)\*(?=[\s.,;:)]|$)/g, "$1<em>$2</em>");
   const BULLET = /^\s*[*-]\s+/;
+  const NUMBERED = /^\s*\d+[.)]\s+/;
 
   function paragraphs(text, linker) {
     const render = (line) => linker(inline(escape(line)));
     return text.trim().split(/\n\s*\n/).map((block) => {
-      let html = "", lines = [], items = [];
+      let html = "", lines = [], items = [], listTag = "";
       const flushLines = () => { if (lines.length) html += `<p>${lines.map(render).join("<br>")}</p>`; lines = []; };
-      const flushItems = () => { if (items.length) html += `<ul>${items.map((i) => `<li>${render(i)}</li>`).join("")}</ul>`; items = []; };
+      const flushItems = () => {
+        if (items.length) html += `<${listTag}>${items.map((i) => `<li>${render(i)}</li>`).join("")}</${listTag}>`;
+        items = [];
+      };
       for (const line of block.split("\n")) {
-        if (BULLET.test(line)) { flushLines(); items.push(line.replace(BULLET, "")); }
-        else if (line.trim()) { flushItems(); lines.push(line.trim()); }
+        const tag = BULLET.test(line) ? "ul" : NUMBERED.test(line) ? "ol" : "";
+        if (tag) {
+          flushLines();
+          if (tag !== listTag) flushItems();
+          listTag = tag;
+          items.push(line.replace(tag === "ul" ? BULLET : NUMBERED, ""));
+        } else if (line.trim()) { flushItems(); lines.push(line.trim()); }
       }
       flushLines(); flushItems();
       return html;
