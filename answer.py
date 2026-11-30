@@ -36,10 +36,11 @@ def build_prompt(question: str, papers: list[dict]) -> str:
     return f"Abstracts:\n\n{sources}\n\nQuestion: {question}"
 
 
-def gemini(client: genai.Client | None = None, models: list[str] = MODELS, tries: int = 2) -> Generate:
+def gemini(client: genai.Client | None = None, models: list[str] = MODELS, tries: int = 2,
+           instructions: str = INSTRUCTIONS) -> Generate:
     """Calls Gemini, retrying busy models with a short wait and then falling back to the next one."""
     client = client or genai.Client()  # reads GEMINI_API_KEY
-    config = types.GenerateContentConfig(system_instruction=INSTRUCTIONS, temperature=0.2)
+    config = types.GenerateContentConfig(system_instruction=instructions, temperature=0.2)
 
     def generate(prompt: str) -> tuple[str, str]:
         last_error: Exception | None = None

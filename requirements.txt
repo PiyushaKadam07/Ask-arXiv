@@ -6,3 +6,5 @@ pytest
 fastapi
 uvicorn[standard]
 httpx
+pypdf
+fpdf2
