@@ -1,0 +1,302 @@
+[
+  {
+    "paper": "2609.33370",
+    "question": "What parameter size range does OUTPOST carry relative to DEMO?",
+    "answer": "0.02 to 0.52 times",
+    "page": 2
+  },
+  {
+    "paper": "2609.33370",
+    "question": "What fan-out is sampled for the two-hop computation graph in OUTPOST's GraphSAGE encoder?",
+    "answer": "(25, 10)",
+    "page": 4
+  },
+  {
+    "paper": "2609.33370",
+    "question": "What fixed value does DEMO use for its positive pseudo-label threshold \u03c4+?",
+    "answer": "0.95",
+    "page": 5
+  },
+  {
+    "paper": "2609.33370",
+    "question": "How many seeds would be required for the standard error of a paired difference in validation AUC-ROC to reach the 0.002 tie band?",
+    "answer": "11 to 51",
+    "page": 7
+  },
+  {
+    "paper": "2609.33370",
+    "question": "What learning rate is used for the Adam optimizer when training OUTPOST?",
+    "answer": "10^-3",
+    "page": 15
+  },
+  {
+    "paper": "2509.12711",
+    "question": "How many parameters in total does the textual backbone tune during soft prompt training in terms of feature dimension d?",
+    "answer": "(|A| + |O|) \u00d7 d",
+    "page": 3
+  },
+  {
+    "paper": "2509.12711",
+    "question": "Which hyperparameter is used in the fusion network to balance the residual connection when synthesizing pseudo composition features?",
+    "answer": "\u03b1",
+    "page": 4
+  },
+  {
+    "paper": "2509.12711",
+    "question": "How many total images (|I|) are contained in the MIT-States dataset?",
+    "answer": "53k",
+    "page": 5
+  },
+  {
+    "paper": "2509.12711",
+    "question": "What batch size is used during training for the C-GQA dataset?",
+    "answer": "32",
+    "page": 6
+  },
+  {
+    "paper": "2509.12711",
+    "question": "What was the classification accuracy of the baseline model on the bottom 80% least frequent categories in the UT-Zappos training set?",
+    "answer": "21.1%",
+    "page": 7
+  },
+  {
+    "paper": "2112.09726",
+    "question": "Approximately how long did each formative interview session take with the professional video editors?",
+    "answer": "30 minutes",
+    "page": 3
+  },
+  {
+    "paper": "2112.09726",
+    "question": "By how many decibels is an ambient audio track adjusted in volume to prevent it from overpowering main sound effects?",
+    "answer": "-5 dB",
+    "page": 5
+  },
+  {
+    "paper": "2112.09726",
+    "question": "How many total video clips were included in the curated video clip collection gathered from Getty Images for evaluation?",
+    "answer": "1,105 video clips",
+    "page": 8
+  },
+  {
+    "paper": "2112.09726",
+    "question": "How much compensation was paid to each participant in the expert study?",
+    "answer": "$30 USD",
+    "page": 9
+  },
+  {
+    "paper": "2112.09726",
+    "question": "What was the mean task completion time in seconds for participants using Soundify in the expert study?",
+    "answer": "670 seconds",
+    "page": 10
+  },
+  {
+    "paper": "2610.19257",
+    "question": "What symbol represents the scene-scale normalizer used to express camera centers in Equation (1)?",
+    "answer": "sigma",
+    "page": 4
+  },
+  {
+    "paper": "2610.19257",
+    "question": "What fraction of each clip is excluded from writing as held-out spans during memory training?",
+    "answer": "a quarter",
+    "page": 6
+  },
+  {
+    "paper": "2610.19257",
+    "question": "Compared to MilliVid on Minecraft, roughly how much lower is the compute required by SMART?",
+    "answer": "2.7x",
+    "page": 7
+  },
+  {
+    "paper": "2610.19257",
+    "question": "According to Table 1, what is the PFLOPS value for SMART on Memory Maze for a 3223-frame trajectory?",
+    "answer": "0.900",
+    "page": 8
+  },
+  {
+    "paper": "2610.19257",
+    "question": "In Table 3, what LPIPS score does the NO SE(3) VALUE WARPING variant achieve at 1601 frames?",
+    "answer": "0.041",
+    "page": 10
+  },
+  {
+    "paper": "2402.09874",
+    "question": "What dropout rate parameter was employed during fine-tuning with Spacy?",
+    "answer": "0.1",
+    "page": 5
+  },
+  {
+    "paper": "2402.09874",
+    "question": "What percentage of words per text are modified in version 2 (v2) of the camouflage complexity levels?",
+    "answer": "65%",
+    "page": 6
+  },
+  {
+    "paper": "2402.09874",
+    "question": "How many training instances were included in the preprocessed OffensEval training set?",
+    "answer": "11,886",
+    "page": 8
+  },
+  {
+    "paper": "2402.09874",
+    "question": "What was the average performance reduction percentage for the Na\u00efve decoder-only model in the OffensEval task?",
+    "answer": "12%",
+    "page": 9
+  },
+  {
+    "paper": "2402.09874",
+    "question": "What F1-Macro score did the 100-static Encoder-only model fall to across all levels?",
+    "answer": "0.4189",
+    "page": 12
+  },
+  {
+    "paper": "2407.04115",
+    "question": "What Intersection over Union (IoU) and frame rate did Dynablox achieve on real-world datasets using a laptop-grade CPU?",
+    "answer": "An IoU of 86% and a frame rate of 17 frames per second (FPS)",
+    "page": 3
+  },
+  {
+    "paper": "2407.04115",
+    "question": "Which type of features are extracted from the intensity image to estimate the robot's ego-motion?",
+    "answer": "ORB features",
+    "page": 5
+  },
+  {
+    "paper": "2407.04115",
+    "question": "Which algorithm is used to solve the cluster assignment problem across consecutive frames?",
+    "answer": "The Hungarian algorithm",
+    "page": 6
+  },
+  {
+    "paper": "2407.04115",
+    "question": "What specific model of LiDAR sensor was equipped on the Boston Dynamics Spot robot to collect the evaluation dataset?",
+    "answer": "Ouster 64-line LiDAR sensor",
+    "page": 8
+  },
+  {
+    "paper": "2407.04115",
+    "question": "What precision score did the proposed method achieve on Sequence 4 when evaluated with front-end only odometry?",
+    "answer": "0.911",
+    "page": 10
+  },
+  {
+    "paper": "2411.09553",
+    "question": "What is the spatial resolution of the hyperspectral images in the Heiporspectral dataset?",
+    "answer": "480\u00d7640",
+    "page": 5
+  },
+  {
+    "paper": "2411.09553",
+    "question": "What fixed temperature value T was selected for the ODIN method across the experiments?",
+    "answer": "10",
+    "page": 6
+  },
+  {
+    "paper": "2411.09553",
+    "question": "What default values were set for the number of subject partitions (NSP) and class partitions (NCP) in the OOD-focused cross-validation framework?",
+    "answer": "NSP = 4 and NCP = 4",
+    "page": 8
+  },
+  {
+    "paper": "2411.09553",
+    "question": "What initial learning rate and batch size were used during training on the Dresden Surgical Anatomy Dataset (DSAD)?",
+    "answer": "Initial learning rate of 1e-4 and batch size of 4",
+    "page": 10
+  },
+  {
+    "paper": "2411.09553",
+    "question": "What was the mean AUPR score across class partitions (CPmean) for the ODIN method on the Heiporspectral dataset?",
+    "answer": "0.98\u00b10.00",
+    "page": 12
+  },
+  {
+    "paper": "cs/0605124",
+    "question": "In Example 1, what email triple is associated with resource B2 in dataset D?",
+    "answer": "(B2, email, john@acd.edu)",
+    "page": 6
+  },
+  {
+    "paper": "cs/0605124",
+    "question": "What is the time complexity bound for solving the Evaluation problem for graph patterns constructed using only AND and FILTER operators?",
+    "answer": "O(|P| \u00b7 |D|)",
+    "page": 8
+  },
+  {
+    "paper": "cs/0605124",
+    "question": "In Example 3, how many mappings are contained in [[P]]D when evaluating pattern P using compositional semantics?",
+    "answer": "One mapping ({?X \u2192 B1})",
+    "page": 11
+  },
+  {
+    "paper": "cs/0605124",
+    "question": "According to Section 5, unlimited use of the OPT operator in graph pattern expressions leads to what complexity class?",
+    "answer": "PSPACE",
+    "page": 13
+  },
+  {
+    "paper": "cs/0605124",
+    "question": "What fixed RDF dataset D is used in the PSPACE-hardness proof reduction from QBF in Appendix A.4?",
+    "answer": "D = {(a, tv, 0), (a, tv, 1), (a, false, 0), (a, true, 1)}",
+    "page": 19
+  },
+  {
+    "paper": "2408.01118",
+    "question": "What F1 score did the winning English submission achieve in the 2022 CheckThat! Lab Task 1?",
+    "answer": "0.698",
+    "page": 2
+  },
+  {
+    "paper": "2408.01118",
+    "question": "How many total positive instances ('Yes' class) are in the English dataset across all splits?",
+    "answer": "5,759",
+    "page": 3
+  },
+  {
+    "paper": "2408.01118",
+    "question": "Which specific GPT model version was employed via ChatGPT API to perform style transfer on the English training data?",
+    "answer": "gpt-3.5-turbo-0125",
+    "page": 4
+  },
+  {
+    "paper": "2408.01118",
+    "question": "What values were evaluated for the hidden dropout probability during the hyperparameter grid search for RoBERTa-Large English fine-tuning?",
+    "answer": "0.1, 0.2, 0.3",
+    "page": 5
+  },
+  {
+    "paper": "2408.01118",
+    "question": "What was the Cohen's kappa score calculated to measure inter-annotation agreement on the 10% manually annotated Arabic test set sample?",
+    "answer": "0.424",
+    "page": 7
+  },
+  {
+    "paper": "2306.16805",
+    "question": "What maximum perturbation bound is used for the L2 threat model during the adversarial training of CLIPAG?",
+    "answer": "1.5",
+    "page": 5
+  },
+  {
+    "paper": "2306.16805",
+    "question": "How many A40 GPUs were used during the adversarial finetuning of CLIPAG?",
+    "answer": "8",
+    "page": 6
+  },
+  {
+    "paper": "2306.16805",
+    "question": "What mean aesthetic score does CLIPDraw + CLIPAG achieve when augmentations are not used?",
+    "answer": "3.98",
+    "page": 7
+  },
+  {
+    "paper": "2306.16805",
+    "question": "What Inception Score (IS) is reported for the proposed generator-free approach on MS-COCO zero-shot text-to-image generation?",
+    "answer": "18.7",
+    "page": 8
+  },
+  {
+    "paper": "2306.16805",
+    "question": "How many optimization update steps (K) are empirically used during the generator-free synthesis process?",
+    "answer": "1000",
+    "page": 13
+  }
+]

@@ -50,6 +50,8 @@ def gemini(client: genai.Client | None = None, models: list[str] = MODELS, tries
             for attempt in range(tries):
                 try:
                     reply = client.models.generate_content(model=model, contents=prompt, config=config)
+                    usage = getattr(reply, "usage_metadata", None)
+                    generate.prompt_tokens = (usage.prompt_token_count or 0) if usage else 0  # read by the comparison
                     return (reply.text or "").strip(), model
                 except errors.APIError as err:
                     if err.code not in RETRYABLE:
@@ -58,6 +60,7 @@ def gemini(client: genai.Client | None = None, models: list[str] = MODELS, tries
                     time.sleep(2**attempt)  # 1 s, then 2 s
         raise RuntimeError("Every Gemini model is busy right now. Please try again in a minute.") from last_error
 
+    generate.prompt_tokens = 0
     return generate
 
 
