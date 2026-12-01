@@ -45,7 +45,4 @@ def test_summary_averages_each_method():
     ]
     s = summarize(rows)
     assert s["long context"]["accuracy"] == 50.0 and s["long context"]["prompt_tokens"] == 21000
-    assert s["chunked"]["right_page"] == 0.0 and s["chunked"]["seconds"] == 2.0python -c "
-import json
-for q in json.load(open('data/context_eval/questions.json'))[:8]:
-    print(f\"{q['question']}\n   -> {q['answer']}  (p. {q['page']})\n\")"
+    assert s["chunked"]["right_page"] == 0.0 and s["chunked"]["seconds"] == 2.0

@@ -59,6 +59,26 @@ What the numbers say:
 - **The test is easier than real use.** The questions were written while reading the abstracts, so they reuse the abstracts' words, which is why keyword search alone scores 96%. Real users phrase things more loosely, so expect lower numbers in practice and a bigger advantage for meaning search. Also, only the paper a question came from counts as correct, even if another paper answers it too, so in that sense the scores are a lower bound.
 - **A measurement bug I found:** the first run reported 90% refusals. When I looked at the two "failures", Gemini had refused both, but continued the sentence with a semicolon ("…don't answer this; instead…"), and my check required an exact match including the full stop. After fixing the check, refusals were 100%.
 
+### Questions about one paper: long context vs chunked retrieval
+
+The *Ask about one paper* mode sends the whole paper to Gemini (long context). The usual alternative in RAG systems is chunked retrieval: cut the paper into overlapping pieces of about 1,200 characters, find the 5 that best match the question with the same hybrid search, and send only those. I measured both (`python compare_context.py`).
+
+**The test:** 10 random papers from the sample (6 to 30 pages each). For each one, Gemini read the full text and wrote 5 questions whose answers are in the main text but not in the abstract, with the answer and its page: things like a learning rate on page 15, a GraphSAGE fan-out of (25, 10), or the number of images in a dataset. Each of the 50 questions was answered both ways, with the same instructions and the same `[Page N]` labels, so the only difference was how much of the paper Gemini saw. A separate Gemini call then judged each answer against the reference answer (LLM-as-judge).
+
+| | Accuracy | Cited the right page | Said "the paper doesn't say" | Prompt tokens | Seconds (mean / median) |
+|---|---|---|---|---|---|
+| **Long context** | **100%** | **92%** | 0% | 21,778 | 5.6 / 4.3 |
+| **Chunked retrieval** | 90% | 88% | 8% | **1,789** | 5.2 / 3.9 |
+
+What the numbers say:
+
+- **Long context was right every time, at about 12× the tokens.** Chunked retrieval used 92% fewer tokens and still answered 90% correctly.
+- **Chunked retrieval's misses were search misses, not made-up answers.** In all 5 wrong answers, the 5 chunks it picked didn't contain the answer, and Gemini said the paper doesn't say instead of guessing. Two of the five were about values inside tables, which become scrambled text when pulled out of a PDF and are hard to match with search.
+- **Speed was nearly the same.** Most of the time per question is Gemini's fixed overhead, not reading 20,000 extra tokens, so the real difference is cost.
+- **So the app uses long context for one paper.** Papers fit comfortably in Gemini's context window, and accuracy matters more than tokens on the free tier. Chunked retrieval would be the better choice for paid APIs at scale or for documents too long to fit.
+
+Caveats: 50 questions is a small test. The questions are single facts on single pages, which suits chunked retrieval better than broad questions that need several pages. And the questions and the judge are both Gemini, so the grading may favour its own style. 98 of the 100 answers came from Gemini 3.5 Flash-Lite, because 3.5 Flash was busy and the fallback took over.
+
 ## Running it yourself
 
 You'll need Python 3.10 or newer and a free [Gemini API key](https://aistudio.google.com/).
@@ -73,7 +93,7 @@ python search.py "graph neural networks over-smoothing"   # compare the three se
 python answer.py "can large language models write SQL?"   # one answer in the terminal
 python paper.py 2306.08656 "summarize this paper"         # ask about one paper's full text
 uvicorn app:app --port 8000                               # the web app at http://localhost:8000
-pytest                                                    # 36 tests, no API key needed
+pytest                                                    # 41 tests, no API key needed
 ```
 
 The paper sample (`data/arxiv_sample.jsonl`) and its embeddings (`data/embeddings.npy`) are in the repo, so nothing needs rebuilding. To rebuild the embeddings, run `python build_index.py`. It took almost 2 hours on a 2-core Codespace.
@@ -110,8 +130,10 @@ app.py             FastAPI server: page, /ask, /health, rate limiting
 static/index.html  the question page
 make_questions.py  builds the test set with Gemini (structured JSON output)
 evaluate.py        recall@5, MRR, citation and refusal rates
+chunks.py          chunked retrieval for one paper (overlapping chunks + hybrid search)
+compare_context.py long context vs chunked retrieval on 50 full-text questions
 data/              20,000 papers, their embeddings, the test questions and results
-tests/             36 tests with a tiny fake index, fake PDFs and a fake LLM
+tests/             41 tests with a tiny fake index, fake PDFs and a fake LLM
 ```
 
 ## Limitations
@@ -120,7 +142,8 @@ tests/             36 tests with a tiny fake index, fake PDFs and a fake LLM
 - PDF text extraction loses tables, equations and figures, so questions about a specific table or formula may get "The paper doesn't say."
 - Answers depend on the free Gemini tier, which can be slow or busy at peak times.
 - The rate limiter lives in the server's memory. That works with one instance, but more instances would need a shared store like Redis.
-- The test questions were generated by an LLM from the abstracts, so they are easier than real questions (see above).
+- The test questions were generated by an LLM, from the abstracts for search and from the full text for single papers, so they are easier than real questions (see above).
+- Very long documents (over about 60,000 tokens) are cut off in *Ask about one paper*. Chunked retrieval, which is already built and measured, would be the way to handle them.
 
 ## Related project
 
